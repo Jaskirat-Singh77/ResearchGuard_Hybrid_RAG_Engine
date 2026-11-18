@@ -105,4 +105,5 @@ Rewrite the text into a scientifically accurate, defensible paragraph:
         ],
         temperature=0.2
     )
-    return response.choices[0].message.content.strip()
+    raw_content = response.choices[0].message.content or ""
+    return raw_content.strip() if raw_content else original_text

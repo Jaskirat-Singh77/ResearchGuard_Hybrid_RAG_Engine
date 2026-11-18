@@ -56,7 +56,8 @@ def extract_claims(text: str, client: Any, model: str) -> List[Dict[str, Any]]:
         response_format={"type": "json_object"}
     )
     
-    content = response.choices[0].message.content.strip()
+    raw_content = response.choices[0].message.content or ""
+    content = raw_content.strip()
     data = json.loads(content)
     
     if isinstance(data, dict):

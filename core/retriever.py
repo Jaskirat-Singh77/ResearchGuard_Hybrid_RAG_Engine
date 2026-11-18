@@ -42,7 +42,8 @@ def generate_search_query_with_llm(claim: str, client: Any = None, model: str = 
                 max_tokens=30,
                 temperature=0.0
             )
-            llm_query = resp.choices[0].message.content.strip()
+            raw_content = resp.choices[0].message.content or ""
+            llm_query = raw_content.strip()
             # Clean any quotes or formatting
             llm_query = re.sub(r'[^\w\s]', ' ', llm_query).strip()
             if len(llm_query.split()) >= 2:
@@ -68,7 +69,7 @@ def search_europe_pmc(query: str, max_results: int = 3) -> List[Dict[str, Any]]:
         }
         headers = {"User-Agent": "ResearchGuard-FinalYearProject/1.0"}
         
-        response = requests.get(EUROPE_PMC_URL, params=params, headers=headers, timeout=12)
+        response = requests.get(EUROPE_PMC_URL, params=params, headers=headers, timeout=20)
         if response.status_code != 200:
             return []
             
